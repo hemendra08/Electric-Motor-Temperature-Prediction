@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electric Motor Temperature Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #111;
+            color: white;
+            padding: 20px;
+            font-size: 1.5em;
+        }
+        .container {
+            margin-top: 40px;
+            background-color: white;
+            padding: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        input[type="text"], input[type="number"] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            width: 94%;
+            background-color: black;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        p {
+            color: #555;
+        }
+        .prediction {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <header>Electric Motor Temperature</header>
+    <div class="container">
+        <h2>Electric Motor Temperature Prediction</h2>
+        <p>Fill in and below details to know predicted Permanent Magnet surface temperature representing the rotor temperature.</p>
+        <form action="/predict_manual" method="POST">
+            <input type="number" name="ambient" step="any" placeholder="Ambient temperature" required>
+            <input type="number" name="coolant" step="any" placeholder="Coolant temperature" required>
+            <input type="number" name="u_d" step="any" placeholder="Voltage d-component" required>
+            <input type="number" name="u_q" step="any" placeholder="Voltage q-component" required>
+            <input type="number" name="motor_speed" step="any" placeholder="Motor speed" required>
+            <input type="number" name="i_d" step="any" placeholder="Current d-component" required>
+            <input type="number" name="i_q" step="any" placeholder="Current q-component" required>
+            <input type="submit" value="Submit">
+        </form>
+
+        {% if prediction %}
+        <div class="prediction">
+            <strong>Predicted Rotor Temperature:</strong> {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
